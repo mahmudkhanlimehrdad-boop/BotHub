@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">BotForm</string>
+    <string name="cd_toggle_music">Toggle ambient music</string>
+    <string name="cd_close_portfolio">Close portfolio</string>
+    <string name="cd_language_en">Switch language to English</string>
+    <string name="cd_language_fa">Switch language to Persian</string>
+    <string name="cd_open_link">Open external link</string>
+    <string name="cd_brand_logo">BotForm logo</string>
+</resources>

@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>BotForm — Websites & Telegram Bots</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#010001"><meta name="description" content="BotForm — custom websites and Telegram bots, built to order.">
+<style>
+canvas,video,figure img,picture img{filter:saturate(1) contrast(1)}
+*{box-sizing:border-box;margin:0}html,body{background:#010001}
+body{font-family:Anybody,sans-serif;color:#fff;overflow-x:hidden}
+#root{position:relative;width:100%;height:750vh;background:#010001;user-select:none}
+#fx{position:fixed;top:0;left:0;width:100%;height:100vh;overflow:hidden}#cv{width:100%;height:100%}
+#ui{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:space-between;padding:24px;padding-top:calc(24px + env(safe-area-inset-top,0px));pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:flex-start;width:100%;margin-top:16px}
+.logo{font-weight:600;font-size:30px;line-height:30px;text-transform:capitalize;letter-spacing:-.025em}
+nav{text-align:right;display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:400;text-transform:uppercase}
+nav span{pointer-events:auto;cursor:pointer}nav span:hover{color:#00ffd0}nav b{color:#00fefe}
+.pn{position:absolute;left:24px;right:24px;bottom:24px;margin-bottom:16px;display:flex;justify-content:flex-start;align-items:flex-end;transition:opacity .15s}
+.g{display:grid;gap:32px;width:100%}
+#snd{position:fixed;z-index:20;right:12px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(1,0,1,.4);color:#00fefe;font-size:16px;cursor:pointer;opacity:.45}#snd:hover{opacity:1}
+h1{font-weight:600;text-transform:capitalize;white-space:pre-line;letter-spacing:-.05em;font-size:42px;line-height:44px}
+#pA h1{letter-spacing:-.025em;font-size:52px;line-height:50px}
+#pB h1{width:1050px;max-width:100%}
+p{font-weight:300;color:rgba(255,255,255,.8);font-size:14px;line-height:22px;max-width:28rem}
+.lb{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.3em;color:#c67dfe;margin-top:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600}
+@media(min-width:40rem){#ui{padding:48px;padding-top:calc(48px + env(safe-area-inset-top,0px))}.top{margin-top:0}.pn{left:48px;right:48px;bottom:48px;margin-bottom:0}nav{gap:16px;font-size:18px}
+h1{font-size:72px;line-height:72px}#pA h1{font-size:96px;line-height:92px}p{font-size:16px;line-height:26px}}
+@media(min-width:48rem){#ui{padding:64px;padding-top:calc(64px + env(safe-area-inset-top,0px))}.pn{left:64px;right:64px;bottom:64px}nav{gap:20px;font-size:22px}
+.g.two{grid-template-columns:1fr 1fr}h1{font-size:105px;line-height:100px}#pA h1{font-size:135px;line-height:128px}p{font-size:18px;line-height:30px;margin-left:auto}}
+nav a{pointer-events:auto;color:inherit;text-decoration:none;cursor:pointer}nav a:hover{color:#00ffd0}
+.cta{display:inline-block;padding:14px 26px;border:1px solid #00fefe;border-radius:999px;color:#00fefe;text-decoration:none;font-weight:600;font-size:15px;background:rgba(0,254,254,.08);transition:background .2s,color .2s}.cta:hover{background:#00fefe;color:#010001}
+#ov{position:fixed;inset:0;z-index:30;background:rgba(1,0,1,.95);overflow:auto;display:none;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px))}#ov.on{display:block}
+#ov .box{max-width:560px;margin:0 auto;position:relative}#ov h2{font-size:36px;font-weight:600;letter-spacing:-.03em;margin:8px 0 4px}
+#ov .x{position:absolute;right:0;top:0;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:14px}
+#ov .box>a:not(.cta){display:block;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:17px}#ov .box>a:not(.cta):hover{color:#00ffd0}
+#ov i{display:block;font-style:normal;font-weight:300;font-size:13px;color:rgba(255,255,255,.6);margin-top:2px}
+body.fa,body.fa *{font-family:Vazirmatn,Tahoma,sans-serif}body.fa h1,body.fa #pA h1{letter-spacing:0;line-height:1.3}body.fa .lb{letter-spacing:0}body.fa p{margin-left:0;margin-right:auto}body.fa #ov .x{right:auto;left:0}
+#lng{display:inline-flex;margin-top:14px;padding:3px;border:1px solid rgba(0,254,254,.35);border-radius:999px;background:rgba(1,0,1,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:auto}
+#lng button{background:none;border:0;color:rgba(255,255,255,.7);font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+#lng button.on{background:#00fefe;color:#010001;box-shadow:0 0 16px rgba(0,254,254,.55)}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600&display=swap"></head><body>
+<div id="root"><div id="fx"><div id="cv"></div><div id="ui">
+<div class="top"><div><div class="logo">BotForm</div><div id="lng" role="group" aria-label="Language"><button class="on" data-l="en" onclick="setL('en')">EN</button><button data-l="fa" onclick="setL('fa')">فا</button></div></div><nav><span onclick="ov(1)">Portfolio <b>•</b></span><a href="https://mehrdad-mahmoudkhanli.ai.studio/" target="_blank" rel="noopener">Resume <b>•</b></a><a href="https://t.me/CustomerrServiceBot" target="_blank" rel="noopener">Order <b>•</b></a></nav></div>
+<div class="pn" id="pA"><div class="g two"><h1>Websites
+That Wow</h1><p>BotForm designs custom, cinematic websites that turn visitors into customers. Fast, responsive, and built around your brand.</p></div></div>
+<div class="pn" id="pB" style="opacity:0"><h1>Your Business
+Never Sleeps</h1></div>
+<div class="pn" id="pC" style="opacity:0"><div class="g two"><h1>Telegram Bots
+Built To Order</h1><p>Bots for orders, bookings, file storage, and customer support. From app finders to barber booking, each one solves a real business need.</p></div></div>
+<div class="pn" id="pD" style="opacity:0"><div class="g two"><div><h1>One Brand
+One Ecosystem</h1><span class="lb">Custom Digital Builds</span></div><p>A website to tell your story and a Telegram bot to handle orders and customers. Together they make a complete digital presence, built by BotForm.</p></div><div class="g" style="margin-top:24px"><div><span class="lb" style="margin:0 0 12px">Website + Telegram Bot</span><a class="cta" href="https://t.me/CustomerrServiceBot" target="_blank" rel="noopener">Order your website + bot →</a><p style="margin-top:14px;font-size:13px;line-height:20px">Pricing is set per project after you submit a request and we have a short consultation.</p></div></div></div>
+</div></div><button id="snd" aria-label="Toggle music">♪</button>
+<div id="ov"><div class="box"><button class="x" onclick="ov(0)" aria-label="Close">✕</button><h2>Portfolio</h2>
+<span class="lb">Telegram Bots</span>
+<a href="https://t.me/Appfinderrbot" target="_blank" rel="noopener">@Appfinderrbot <i>App finder</i></a>
+<a href="https://t.me/Musicdownloadfindebot" target="_blank" rel="noopener">@Musicdownloadfindebot <i>Music search &amp; download</i></a>
+<a href="https://t.me/Drhair_barberbot" target="_blank" rel="noopener">@Drhair_barberbot <i>Barber booking</i></a>
+<a href="https://t.me/Filesavebox_bot" target="_blank" rel="noopener">@Filesavebox_bot <i>File storage</i></a>
+<span class="lb">Websites</span>
+<a href="https://aurumai.ai.studio/" target="_blank" rel="noopener">AurumAI <i>AI market analysis &amp; signals</i></a>
+<a href="https://mehrdad-mahmoudkhanli.ai.studio/" target="_blank" rel="noopener">Mehrdad Mahmoudkhanli <i>Resume site</i></a>
+<p style="margin:20px 0">Pricing depends on the project and is quoted after you submit a request and we have a consultation.</p>
+<a class="cta" href="https://t.me/CustomerrServiceBot" target="_blank" rel="noopener">Submit an order →</a></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/MaskPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+function ov(o){document.getElementById('ov').classList.toggle('on',!!o)}
+const FA=[['nav span',0,'نمونه‌کارها <b>•</b>'],['nav a',0,'رزومه <b>•</b>'],['nav a',1,'سفارش <b>•</b>'],
+['#pA h1',0,'سایت‌هایی\nکه دیده می‌شوند'],['#pA p',0,'BotForm وب‌سایت‌های اختصاصی و سینمایی طراحی می‌کند که بازدیدکننده را به مشتری تبدیل می‌کنند؛ سریع، واکنش‌گرا و ساخته‌شده بر اساس برند شما.'],
+['#pB h1',0,'کسب‌وکار شما\nهرگز نمی‌خوابد'],
+['#pC h1',0,'ربات‌های تلگرام\nبه سفارش شما'],['#pC p',0,'ربات برای ثبت سفارش، نوبت‌دهی، ذخیرهٔ فایل و پشتیبانی مشتری؛ از اپ‌یاب تا نوبت‌دهی آرایشگاه، هر ربات پاسخی به یک نیاز واقعی کسب‌وکار است.'],
+['#pD h1',0,'یک برند\nیک اکوسیستم'],['#pD .lb',0,'ساخت دیجیتال اختصاصی'],['#pD p',0,'یک وب‌سایت برای روایت داستان شما و یک ربات تلگرام برای مدیریت سفارش‌ها و مشتری‌ها. با هم یک حضور دیجیتال کامل می‌سازند؛ ساخته‌شده توسط BotForm.'],
+['#pD .lb',1,'وب‌سایت + ربات تلگرام'],['#pD .cta',0,'سایت و ربات خود را سفارش دهید ←'],['#pD p',1,'قیمت بعد از ثبت درخواست و مشاوره کوتاه، بر اساس نوع پروژه تعیین می‌شود.'],
+['#ov h2',0,'نمونه‌کارها'],['#ov .lb',0,'ربات‌های تلگرام'],['#ov .lb',1,'وب‌سایت‌ها'],
+['#ov i',0,'اپ‌یاب'],['#ov i',1,'جستجو و دانلود موسیقی'],['#ov i',2,'نوبت‌دهی آرایشگاه'],['#ov i',3,'ذخیرهٔ فایل'],['#ov i',4,'تحلیل بازار و سیگنال با هوش مصنوعی'],['#ov i',5,'سایت رزومه'],
+['#ov p',0,'قیمت بسته به پروژه است و بعد از ثبت درخواست و مشاوره اعلام می‌شود.'],['#ov .cta',0,'ثبت سفارش ←']];
+let LG='en';
+function setL(l){try{LG=l||(LG=='fa'?'en':'fa');const f=LG=='fa';document.body.classList.toggle('fa',f);document.documentElement.lang=LG;
+FA.forEach(([s,i,t])=>{const e=document.querySelectorAll(s)[i];if(!e)return;if(e.dataset.en==null)e.dataset.en=e.innerHTML;e.innerHTML=f?t:e.dataset.en});
+document.querySelectorAll('.pn,#ov .box').forEach(e=>e.dir=f?'rtl':'ltr');
+document.querySelectorAll('#lng button').forEach(b=>b.classList.toggle('on',b.dataset.l==LG));
+document.title=f?'BotForm — طراحی سایت و ربات تلگرام':'BotForm — Websites & Telegram Bots';
+try{localStorage.setItem('lg',LG)}catch(e){}}catch(e){console.error(e)}}
+{let s=null;try{s=localStorage.getItem('lg')}catch(e){}if(s=='fa'||(!s&&/^fa/i.test(navigator.language)))setL('fa')}
+const T=THREE,PI=Math.PI,R=Math.random,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sin=Math.sin,cos=Math.cos,hyp=Math.hypot;
+const mkNoise=()=>{const p=new Uint8Array(512),b=[...Array(256).keys()].sort(()=>R()-.5);for(let i=0;i<512;i++)p[i]=b[i&255];
+const f=t=>t*t*t*(t*(t*6-15)+10),l=(a,b,t)=>a+(b-a)*t,h=(i,j,k)=>p[p[p[i&255]+(j&255)]+(k&255)]/127.5-1;
+return(x,y,z)=>{const i=Math.floor(x),j=Math.floor(y),k=Math.floor(z);x-=i;y-=j;z-=k;const u=f(x),v=f(y),w=f(z);
+return l(l(l(h(i,j,k),h(i+1,j,k),u),l(h(i,j+1,k),h(i+1,j+1,k),u),v),l(l(h(i,j,k+1),h(i+1,j,k+1),u),l(h(i,j+1,k+1),h(i+1,j+1,k+1),u),v),w)}};
+const C=h=>new T.Color(h),W=(...a)=>{let r=R();for(const[p,c]of a){if((r-=p)<0)return C(c)}return C(a[a.length-1][1])};
+const push=(a,c)=>a.push(c.r,c.g,c.b);
+function spr(stops,dia,inner){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
+stops.forEach(([o,s])=>g.addColorStop(o,s));x.fillStyle=g;const d=a=>{x.beginPath();a.forEach(([px,py],i)=>i?x.lineTo(px,py):x.moveTo(px,py));x.closePath()};
+d(dia);x.fill();if(inner){d(inner);x.strokeStyle='rgba(255,255,255,0.9)';x.lineWidth=1.5;x.stroke()}const t=new T.CanvasTexture(c);t.minFilter=t.magFilter=T.LinearFilter;return t}
+const dot=spr([[0,'rgba(255,255,255,1)'],[.3,'rgba(0,255,240,0.8)'],[.7,'rgba(0,150,255,0.35)'],[1,'rgba(0,0,0,0)']],[[32,6],[58,32],[32,58],[6,32]],[[32,14],[50,32],[32,50],[14,32]]);
+const glow=spr([[0,'rgba(255,255,255,1)'],[.25,'rgba(255,255,255,0.95)'],[.5,'rgba(0,255,230,0.6)'],[.8,'rgba(0,100,255,0.2)'],[1,'rgba(0,0,0,0)']],[[32,4],[60,32],[32,60],[4,32]]);
+const mount=document.getElementById('cv');let w=mount.clientWidth,h=mount.clientHeight;
+const scene=new T.Scene();scene.background=C('#010001');
+const cam=new T.PerspectiveCamera(60,w/h,.1,100);cam.position.z=24;
+const ren=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(w,h);mount.appendChild(ren.domElement);
+const comp=new T.EffectComposer(ren);comp.addPass(new T.RenderPass(scene,cam));comp.addPass(new T.UnrealBloomPass(new T.Vector2(w,h),.55,.18,.35));
+function layer(P,cb,cl_,size,map,op){const g=new T.BufferGeometry(),pa=Float32Array.from(P);g.setAttribute('position',new T.BufferAttribute(pa.slice(),3));
+const b=Float32Array.from(cb);g.setAttribute('color',new T.BufferAttribute(b.slice(),3));
+const m=new T.Points(g,new T.PointsMaterial({size,map,vertexColors:true,blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:op}));
+return{m,rest:pa,off:new Float32Array(pa.length),b,l:Float32Array.from(cl_),n:pa.length/3,mat:m.material,pos:g.attributes.position,col:g.attributes.color}}
+const lerpCol=(L,t)=>{const c=L.col.array;for(let i=0;i<c.length;i++)c[i]=L.b[i]+(L.l[i]-L.b[i])*t;L.col.needsUpdate=true};
+function repel(L,tg,t,rad,A,B,f,g,e){const r=L.rest,o=L.off,p=L.pos.array;for(let i=0;i<L.n*3;i+=3){const dx=r[i]-tg.x,dy=r[i+1]-tg.y,dz=r[i+2]-tg.z,d=Math.sqrt(dx*dx+dy*dy+dz*dz);let fx=0,fy=0,fz=0;
+if(d<rad&&d>1e-4){const k=1-d/rad,F=(k*k*A+sin(t*f+d*g)*B*k)/d;fx=dx*F;fy=dy*F;fz=dz*F}
+o[i]+=(fx-o[i])*e;o[i+1]+=(fy-o[i+1])*e;o[i+2]+=(fz-o[i+2])*e;p[i]=r[i]+o[i];p[i+1]=r[i+1]+o[i+1];p[i+2]=r[i+2]+o[i+2]}L.pos.needsUpdate=true}
+function form(D,o){const grp=new T.Group(),pts=layer(D.P,D.b,D.l,.11,dot,0);grp.add(pts.m);
+const n=D.P.length/3,S=[],sb=[],sl=[];for(let i=0;i<o.ns;i++){const j=Math.floor(R()*n);S.push(D.P[j*3],D.P[j*3+1],D.P[j*3+2]);push(sb,o.sb());push(sl,o.sl())}
+const syn=layer(S,sb,sl,.42,glow,0);grp.add(syn.m);
+const pr=[],sp=syn.rest;for(let i=0;i<o.ns;i++){const ds=[];for(let j=0;j<o.ns;j++)if(j!=i){const d=hyp(sp[i*3]-sp[j*3],sp[i*3+1]-sp[j*3+1],sp[i*3+2]-sp[j*3+2]);if(d<o.R)ds.push([d,j])}
+ds.sort((a,b)=>a[0]-b[0]);ds.slice(0,o.K).forEach(([,j])=>pr.push(i,j))}
+const lb=[],ll=[];for(let k=0;k<pr.length;k+=2){o.lb().forEach(c=>push(lb,c));o.ll().forEach(c=>push(ll,c))}
+const lg=new T.BufferGeometry();lg.setAttribute('position',new T.BufferAttribute(new Float32Array(pr.length*3),3));lg.setAttribute('color',new T.BufferAttribute(Float32Array.from(lb),3));
+const lm=new T.LineSegments(lg,new T.LineBasicMaterial({vertexColors:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:0}));grp.add(lm);
+const lines={m:lm,mat:lm.material,pos:lg.attributes.position,col:lg.attributes.color,b:Float32Array.from(lb),l:Float32Array.from(ll),pr};
+grp.scale.setScalar(.1);grp.rotation.set(o.rx0,o.ry0,0);grp.visible=false;scene.add(grp);return{grp,pts,syn,lines,o,lit:-1}}
+const st=(N,[a,b,c,d],sh)=>{let o=0,s=.1;if(N>=a&&N<b){o=(N-a)/(b-a);s=.1+(sh-.1)*o}else if(N>=b&&N<c){o=1;s=sh}else if(N>=c&&N<d){const t=(N-c)/(d-c);o=1-t;s=sh+4.5*t}else if(N>=d){s=sh+4.5}
+return{o,s,vis:N>=a&&N<d,lit:cl((N-a)/(b-a))}};
+const smin=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*h*k/6},smax=(a,b,k)=>-smin(-a,-b,k);
+const grad=(f,x,y,z)=>{const e=.005,g=[f(x+e,y,z)-f(x-e,y,z),f(x,y+e,z)-f(x,y-e,z),f(x,y,z+e)-f(x,y,z-e)],l=hyp(...g)||1;return g.map(v=>v/l)};
+/* FACE */
+const face=(()=>{const P=[],c=[];for(let r=0;r<90;r++)for(let q=0;q<90;q++){const v=r/89*2-1,u=q/89*2-1,a=u*PI/2.6,b=v*PI/2.8,Rr=4*(1.05-.12*v*v);let x=Rr*sin(a),y=5*sin(b),z=Rr*cos(a)*.72;
+if(v<-.2)x*=1-Math.abs(v+.2)*.45;let nose=false;if(Math.abs(a)<.26&&v>-.25&&v<.45){const k=cos((v-.1)/.35*PI/2);if(k>0){z+=1.15*(1-Math.abs(a)/.26)*k;nose=true}}
+if(v>.5)z-=((v-.5)/.5)**2*.45;let ed=9;for(const s of[-1,1])ed=Math.min(ed,hyp((u-.42*s)/.22,(v-.22)/.14));if(ed<.85)continue;if(hyp(u/.34,(v+.42)/.06)<.7)continue;
+if(v>-.55&&v<-.3&&Math.abs(a)<.4)z+=(1-Math.abs(a)/.4)*.25*sin((v+.42)*10);
+P.push(x+(R()-.5)*.015,y+(R()-.5)*.015,z+(R()-.5)*.015);push(c,ed<1.1?C('#fffeff'):nose?C('#00fefe'):(Math.abs(u)>.85||Math.abs(v)>.85)?C('#01a391'):W([.35,'#00ffd0'],[.7,'#00fefe'],[1,'#01aaff']))}
+const L=layer(P,c,c,.16,dot,.9);scene.add(L.m);return L})();
+/* BRAIN */
+const brainD=(()=>{const nz=mkNoise(),P=[],b=[],l=[],add=(x,y,z,cb,cl_)=>{P.push(x,y,z);push(b,cb);push(l,cl_)};
+const warp=(x,y,z)=>{let X=.95*x,Z=.95*z;const s=y/3;X*=s<0?1+.42*s:1-.12*s*s;if(z>0){const g=(cx,cy,wx,wy,a)=>{const dx=Math.abs(X-cx)/wx,dy=Math.abs(y-cy)/wy;return dx<1&&dy<1?a*cos(dx*PI/2)*cos(dy*PI/2):0};
+Z+=g(0,.2,.65,.6,1.85)+g(.85,.9,.5,.5,-.55)+g(-.85,.9,.5,.5,-.55)+g(0,.9,1.5,.4,.45)+g(0,-1.5,.6,.5,.65)+g(1.25,-.1,.5,.5,.35)+g(-1.25,-.1,.5,.5,.35)}return[X,y,Z]};
+const fib=(n,f)=>{for(let i=0;i<n;i++)f(Math.acos(1-2*i/n),PI*(1+Math.sqrt(5))*i)};
+fib(15000,(th,ph)=>{let x=3.3*sin(th)*cos(ph),y=2.4*cos(th)+.35,z=3.8*sin(th)*sin(ph);if(z>0){x*=1-z/3.8*.14;y*=1-z/3.8*.08}if(z<-.3&&y<.4)y+=Math.min(1,(z+.3)/-2.5)*.95;
+if(Math.abs(x)>.8&&y>-.6&&y<.8&&z>-.8&&z<1.4)x-=Math.sign(x)*.12*Math.exp(-2*(y-.1)**2);x*=1-.28*Math.exp(-6*x*x);
+let[X,Y,Z]=warp(x,y,z);const L=hyp(X,Y-.35,Z)||1,g=sin(nz(.55*X,.55*Y,.55*Z)*13+nz(1.5*X,1.5*Y,1.5*Z)*4.5)*.28;
+X+=X/L*g+(R()-.5)*.02;Y+=(Y-.35)/L*g+(R()-.5)*.02;Z+=Z/L*g+(R()-.5)*.02;
+if(g>.08)add(X,Y,Z,W([.6,'#00ffea'],[1,'#a7fefe']),W([.7,'#fffeff'],[1,'#eaffff']));else if(g>-.05)add(X,Y,Z,W([.5,'#01a2ff'],[1,'#00fefe']),W([.5,'#b6f7fe'],[1,'#6bfcff']));
+else add(X,Y,Z,W([.6,'#0051fe'],[1,'#0026b3']),W([.5,'#0189fe'],[.8,'#e9ccff'],[1,'#1a3dfc']))});
+fib(4000,(th,ph)=>{let[X,Y,Z]=warp(1.85*sin(th)*cos(ph),.95*cos(th)-.7,1.45*sin(th)*sin(ph)-1.4);const f=sin(45*Y+1.8*nz(1.5*X,3.5*Y,1.5*Z))*.08,L=hyp(X,Y+.7,Z+1.4)||1;
+X+=X/L*f;Y+=(Y+.7)/L*f;Z+=(Z+1.4)/L*f;f>.02?add(X,Y,Z,C('#01fedb'),W([.6,'#fffeff'],[1,'#a0fef0'])):add(X,Y,Z,C('#0163ff'),W([.5,'#01a2ff'],[1,'#bafdfe']))});
+for(let i=0;i<2000;i++){const l_=i/2000;let a=R()*2*PI;if(R()<.85)a=Math.round(a/(PI/3))*PI/3;const r=.45*(1-.95*l_)+sin(6*a)*.04;
+add(r*cos(a),-.9-2.2*l_,r*sin(a)-.15*l_,W([.4,'#01aeff'],[.8,'#0055fe'],[1,'#00ffea']),W([.4,'#fffeff'],[.8,'#9ff4fe'],[1,'#e0cdff']))}
+return{P,b,l}})();
+const brain=form(brainD,{ns:280,K:3,R:2.1,sb:()=>C('#fffeff'),sl:()=>W([.6,'#fffeff'],[.8,'#b7feff'],[1,'#f2d9fe']),lb:()=>[C('#00fefe'),C('#0055fe')],
+ll:()=>{const r=R();return r<.4?[C('#fffeff'),C('#9bf6ff')]:r<.7?[C('#9bf6ff'),C('#fed1fe')]:[C('#01a2ff'),C('#fffeff')]},rx0:.15,ry0:PI/4.5,ry:-PI/4.5,rx:.08,rk:.3,pm:.9});
+/* BONE */
+const bone=(x,y,z)=>{const ay=Math.min(Math.abs(y),3.8),t=ay/3.8;let d=hyp(x,z,y-Math.sign(y)*ay)-(.48+.12*t*t+.3*t**6);
+for(const sx of[-.6,.6])for(const sy of[-3.7,3.7])d=smin(d,hyp(x-sx,y-sy,z)-.78,.65);return d};
+const boneD=(()=>{const nz=mkNoise(),P=[],b=[],l=[];for(let i=0;i<12000;i++){let x,y,z;const r=R();if(r<.5){y=(R()*2-1)*3.4;const t=Math.abs(y)/3.8,rad=.48+.12*t*t+.3*t**6,a=R()*2*PI;x=rad*cos(a);z=rad*sin(a)}
+else{const th=R()*2*PI,ph=Math.acos(2*R()-1);x=(R()<.5?-.6:.6)+.78*sin(ph)*cos(th);y=(r<.75?3.7:-3.7)+.78*cos(ph);z=.78*sin(ph)*sin(th)}
+const tg=-.12+nz(x*.9,y*.9,z*.9)*.18;for(let k=0;k<2;k++){const d=bone(x,y,z),g=grad(bone,x,y,z);x-=g[0]*(d-tg);y-=g[1]*(d-tg);z-=g[2]*(d-tg)}
+P.push(x,y,z);push(b,W([.4,'#fe1b40'],[.8,'#ff002d'],[1,'#fe4c6c']));push(l,W([.5,'#ff0123'],[.8,'#fe3354'],[1,'#fffeff']))}return{P,b,l}})();
+const boneF=form(boneD,{ns:180,K:3,R:2.4,sb:()=>C('#fe1b40'),sl:()=>W([.5,'#fffeff'],[.85,'#fe1b40'],[1,'#fe8192']),lb:()=>[C('#ff002d'),C('#fe3354')],
+ll:()=>R()<.5?[C('#fffeff'),C('#ff0000')]:[C('#fe1b40'),C('#fe8192')],rx0:.1,ry0:PI/6,ry:PI/6,rx:.1,rk:.35,pm:.95});
+/* SKULL */
+const sk=(x,y,z)=>{let d=smin(hyp(1.15*x,y-1.25,.95*z)-3.25,hyp(1.35*x,y+.15,z-.95)-1.95,.8);const v=1-Math.max(0,(-y-.8)*.18);
+d=smin(d,hyp(1.4*x/v,y+1.85,z-.65)-1.6,.85);d=smin(d,hyp(Math.abs(x)-1.8,y-.05,z-.7)-.75,.55);
+d=smax(d,-(hyp((Math.abs(x)-1.1)/1.1,(y-.55)/1.35,z-1.8)-.85),.25);return smax(d,-(hyp(x/2.1,(y+.35)/1.25,z-1.9)-.55),.18)};
+const eyeM=(x,y,z)=>hyp(Math.abs(x)-1.05,Math.sqrt(1.3)*(y-.6),z-1.8),noseM=(x,y,z)=>hyp(Math.sqrt(1.8)*x,Math.sqrt(1.1)*(y+.35),z-1.9);
+const skullD=(()=>{const nz=mkNoise(),P=[],b=[],l=[];let it=0;while(P.length<36000&&it++<600000){let x=(R()*2-1)*3.75,y=-3.2+R()*7.4,z=(R()*2-1)*3.25;
+if(eyeM(x,y,z)<.82||noseM(x,y,z)<.52||(R()<.6&&z>1.2&&y>-1.7&&y<-1.4&&Math.abs(x)<1.3))continue;if(sk(x,y,z)>=.85)continue;
+const tg=-.12+nz(x,y,z)*.16;for(let k=0;k<4;k++){const d=sk(x,y,z),g=grad(sk,x,y,z);x-=g[0]*(d-tg)*.85;y-=g[1]*(d-tg)*.85;z-=g[2]*(d-tg)*.85}
+if(eyeM(x,y,z)<.55||noseM(x,y,z)<.35)continue;P.push(x,y,z);
+if(z>1.25&&y>-1.75&&y<-.95&&Math.abs(x)<1.35){push(b,C('#f0ebdd'));push(l,C('#fffeff'))}else{push(b,W([.45,'#9d4edd'],[.8,'#c67dfe'],[1,'#e1aaff']));push(l,W([.5,'#fe01a0'],[.85,'#fe5c8b'],[1,'#fffeff']))}}return{P,b,l}})();
+const skull=form(skullD,{ns:220,K:2,R:1.95,sb:()=>C('#9d4edd'),sl:()=>W([.4,'#fffeff'],[.7,'#ff017e'],[1,'#ff80df']),lb:()=>[C('#7a2dbe'),C('#9d4edd')],
+ll:()=>R()<.5?[C('#fffeff'),C('#ff017e')]:[C('#e1aaff'),C('#fe5c8b')],rx0:.05,ry0:-PI/6,ry:-PI/6,rx:.05,rk:.35,pm:.95});
+/* DUST */
+const DN=14000,dbase=new Float32Array(DN*3),sets=[0,1,2,3].map(()=>[]),gs=()=>Math.sqrt(-2*Math.log(R()+1e-9))*cos(2*PI*R());
+const c1=C('#00fec9'),c2=C('#072d30'),mid=c1.clone().lerp(c2,.45);
+for(let i=0;i<DN;i++){const th=R()*2*PI,ph=Math.acos(2*R()-1);let r=R()<.55?15*(.55+gs()*.08):4.9+(15-4.9)*R()**1.5;r=Math.max(4.9,r);
+dbase[i*3]=r*sin(ph)*cos(th);dbase[i*3+1]=r*cos(ph);dbase[i*3+2]=r*sin(ph)*sin(th);const t=Math.min(r/15,1);
+const c=t<.45?c1.clone().lerp(mid,t/.45):mid.clone().lerp(c2,(t-.45)/.55);c.r+=(R()-.5)*.03;c.g+=(R()-.5)*.03;c.b+=(R()-.5)*.03;push(sets[0],c);
+[['#c9faff','#00ffd4','#e9ccff','#031c25'],['#fe4c6c','#fe003c','#cd0101','#1a0102'],['#e1aaff','#9d4edd','#ff00ab','#10011a']].forEach((q,k)=>push(sets[k+1],W([.1,'#fffeff'],[.4,q[0]],[.7,q[1]],[.85,q[2]],[1,q[3]])))}
+const dust=layer(dbase,sets[0],sets[0],.26,glow,.95);scene.add(dust.m);const dn=mkNoise();let lastN=-9;
+function dustCol(N){if(Math.abs(N-lastN)<.001)return;lastN=N;let a=0,b=0,t=0;
+if(N<.3){}else if(N<.45){b=1;t=(N-.3)/.15}else if(N<.62){a=b=1}else if(N<.82){a=1;b=2;t=(N-.62)/.2}else if(N<.9){a=b=2}else if(N<.98){a=2;b=3;t=(N-.9)/.08}else{a=b=3}
+const c=dust.col.array,A=sets[a],B=sets[b];for(let i=0;i<c.length;i++)c[i]=A[i]+(B[i]-A[i])*t;dust.col.needsUpdate=true}
+/* INTERACTION */
+let mx=0,my=0,gone=true;const tgt=new T.Vector3(-9999,-9999,-9999),tw=new T.Vector3();
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=-(e.clientY/innerHeight)*2+1;gone=false});
+document.documentElement.addEventListener('mouseleave',()=>{gone=true});
+const P_={A:pA,B:pB,C:pC,D:pD},setP=(el,o,ty)=>{el.style.opacity=o;el.style.transform=`translateY(${ty}px)`;el.style.pointerEvents=o>.1?'auto':'none'};
+function upd(F,s,N,t){const g=F.grp;g.visible=s.vis;if(!s.vis)return;g.scale.setScalar(s.s);F.pts.mat.opacity=F.o.pm*s.o;F.syn.mat.opacity=s.o;F.lines.mat.opacity=.55*s.o;
+const px=gone?0:mx,py=gone?0:my;g.rotation.y+=(F.o.ry+px*F.o.rk-g.rotation.y)*.06;g.rotation.x+=(F.o.rx-py*F.o.rk-g.rotation.x)*.06;
+if(Math.abs(s.lit-F.lit)>.001){F.lit=s.lit;lerpCol(F.pts,s.lit);lerpCol(F.syn,s.lit);lerpCol(F.lines,s.lit)}
+g.updateMatrixWorld();const tl=g.worldToLocal(tw.clone());repel(F.pts,tl,t,6,3.2,.35,7.5,4,.12);repel(F.syn,tl,t,6,3.2,.35,7.5,4,.12);
+const sp=F.syn.pos.array,lp=F.lines.pos.array,pr=F.lines.pr;for(let k=0;k<pr.length;k++){const j=pr[k]*3;lp[k*3]=sp[j];lp[k*3+1]=sp[j+1];lp[k*3+2]=sp[j+2]}F.lines.pos.needsUpdate=true}
+let N=0;
+function frame(){requestAnimationFrame(frame);const t=performance.now()/1000;
+const cw=mount.clientWidth,ch=mount.clientHeight;if(cw!==w||ch!==h){w=cw;h=ch;cam.aspect=w/h;cam.updateProjectionMatrix();ren.setSize(w,h);comp.setSize(w,h)}
+const P=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);N+=(P-N)*.08;
+const v=new T.Vector3(gone?0:mx,gone?0:my,.5).unproject(cam).sub(cam.position).normalize(),dist=-cam.position.z/v.z,hit=cam.position.clone().addScaledVector(v,dist);
+tgt.lerp(gone?new T.Vector3(-9999,-9999,-9999):hit,.1);tw.copy(tgt);
+const px=gone?0:mx,py=gone?0:my,fm=face.m;fm.visible=N<.26;
+if(fm.visible){fm.scale.setScalar(1+Math.min(1,N/.2)*6.5);face.mat.opacity=.9*(1-cl((N-.1)/.14));fm.rotation.x+=(-py*.22-fm.rotation.x)*.06;fm.rotation.y+=(px*.22-fm.rotation.y)*.06;
+fm.updateMatrixWorld();repel(face,fm.worldToLocal(tw.clone()),t,6,3.2,.35,7.5,4,.12)}
+upd(brain,st(N,[.26,.44,.52,.64],1.75),N,t);upd(boneF,st(N,[.62,.78,.84,.92],1.65),N,t);upd(skull,st(N,[.9,.98,Infinity,Infinity],1.7),N,t);
+/* dust */
+const sc=1+N*1.6,dr=dust.rest,dm=dust.m;dm.rotation.y+=.001;dm.updateMatrixWorld();
+for(let i=0;i<DN*3;i+=3){const x=dbase[i]*sc,y=dbase[i+1]*sc,z=dbase[i+2]*sc,s=.085;dr[i]=x+dn(x*s,y*s,t*.25)*.35;dr[i+1]=y+dn(x*s+31.4,y*s,t*.25*1.15)*.35;dr[i+2]=z+dn(x*s,y*s+59.2,t*.25*.9+7)*.35}
+repel(dust,dm.worldToLocal(tw.clone()),t,9,7.5,.55,5,3,.08);dustCol(N);
+/* panels */
+let s=Math.min(1,(N-.1)/.14);N>=.1?setP(pA,Math.max(0,1-1.5*s),-600*s):setP(pA,1,0);
+if(N<.52){const o=cl((N-.26)/.18);setP(pB,o,40*(1-o))}else{s=(N-.52)/.12;setP(pB,cl(1-1.5*s),-600*cl(s))}
+if(N<.84){const o=cl((N-.62)/.16);setP(pC,o,40*(1-o))}else{s=(N-.84)/.08;setP(pC,cl(1-1.5*s),-600*cl(s))}
+{const o=cl((N-.9)/.08);setP(pD,o,40*(1-o))}
+comp.render()}
+frame();
+/* background music: starts after the scene is up, so it never delays loading */
+const BG='/_blob/41510b98bb12dc13e5c29be9628c8cf0',snd=document.getElementById('snd');let au=null,want=true;
+const mark=()=>{snd.style.opacity=au&&!au.paused?1:.45;snd.textContent=au&&!au.paused?'♫':'♪'};
+const ev=['pointerdown','keydown','touchend','click'],go=()=>{if(want&&au&&au.paused)au.play().then(()=>{ev.forEach(e=>removeEventListener(e,go,true));mark()}).catch(()=>{})};
+function initAudio(){au=new Audio(BG);au.loop=true;au.volume=.6;au.preload='auto';mark();
+au.addEventListener('pause',mark);au.addEventListener('play',mark);
+au.addEventListener('error',()=>{snd.textContent='!';snd.style.opacity=1;snd.title='audio error '+(au.error?au.error.code+' '+au.error.message:'')});
+fetch(BG).then(r=>{if(!r.ok){snd.textContent='!';snd.title='fetch '+r.status}}).catch(x=>{snd.textContent='!';snd.title='fetch failed: '+x})}
+snd.addEventListener('click',e=>{e.stopPropagation();if(!au)return;if(au.paused){want=true;au.play().catch(()=>{})}else{want=false;au.pause()}},false);
+snd.addEventListener('pointerdown',e=>e.stopPropagation());
+addEventListener('load',()=>setTimeout(initAudio,800));
+</script></body></html>
