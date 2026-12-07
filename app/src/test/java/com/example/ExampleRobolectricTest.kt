@@ -54,8 +54,9 @@ class ExampleRobolectricTest {
 
   @Test
   fun `bilingual content and portfolio items are complete`() {
-    assertEquals(7, BotFormContent.portfolioItems.size)
+    assertEquals(8, BotFormContent.portfolioItems.size)
     assertTrue(BotFormContent.portfolioItems.any { it.url == "https://quotepro.ir/" })
+    assertTrue(BotFormContent.portfolioItems.any { it.url == "https://nerkhnama.ai.studio/" })
     assertTrue(BotFormContent.en.panelATitle.isNotEmpty())
     assertTrue(BotFormContent.fa.panelATitle.isNotEmpty())
   }

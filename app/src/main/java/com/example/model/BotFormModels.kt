@@ -59,6 +59,13 @@ object BotFormContent {
             category = PortfolioCategory.WEBSITES
         ),
         PortfolioItem(
+            title = "NerkhNama",
+            subtitleEn = "Live Iran gold market prices",
+            subtitleFa = "نمایش لحظه‌ای قیمت طلا در بازار ایران",
+            url = "https://nerkhnama.ai.studio/",
+            category = PortfolioCategory.WEBSITES
+        ),
+        PortfolioItem(
             title = "AurumAI",
             subtitleEn = "AI market analysis & signals",
             subtitleFa = "تحلیل بازار و سیگنال با هوش مصنوعی",
